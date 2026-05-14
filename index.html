@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>media.Xchange Public Relations — Redesign Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0a0a0a;
+    --off-white: #f5f2ec;
+    --cream: #e8e3d8;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --charcoal: #1c1c1c;
+    --mid-gray: #6b6b6b;
+    --light-gray: #d4cfc6;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--black);
+    color: var(--off-white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 28px 60px;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+    transition: background 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    color: var(--off-white);
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--light-gray); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    border: 1px solid var(--gold); color: var(--gold);
+    padding: 10px 24px; text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--black); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 140px 60px 80px 60px;
+    position: relative; z-index: 2;
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 28px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
+  }
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5.5vw, 5.5rem);
+    font-weight: 900; line-height: 1.0;
+    color: var(--off-white);
+    margin-bottom: 32px;
+  }
+  .hero-headline em {
+    font-style: italic; color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 1rem; line-height: 1.75;
+    color: var(--mid-gray); max-width: 420px;
+    margin-bottom: 52px;
+  }
+  .hero-actions { display: flex; gap: 20px; align-items: center; }
+  .btn-primary {
+    background: var(--gold); color: var(--black);
+    padding: 16px 36px; font-size: 0.78rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    text-decoration: none; font-weight: 600;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-ghost {
+    color: var(--off-white); font-size: 0.78rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    text-decoration: none; display: flex; align-items: center; gap: 8px;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--gold); }
+  .btn-ghost::after { content: '→'; font-size: 1rem; }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+  }
+  .hero-image-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1a1408 0%, #2a1f0a 40%, #0a0a0a 100%);
+  }
+  .hero-grid-overlay {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-stat-block {
+    position: absolute; bottom: 80px; left: 50px;
+    display: flex; flex-direction: column; gap: 40px;
+  }
+  .hero-stat { display: flex; flex-direction: column; }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 900; line-height: 1;
+    color: var(--gold);
+  }
+  .hero-stat-label {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--mid-gray); margin-top: 4px;
+  }
+  .hero-award-badge {
+    position: absolute; top: 120px; right: 50px;
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 24px; max-width: 200px; text-align: center;
+    background: rgba(10,10,10,0.6); backdrop-filter: blur(8px);
+  }
+  .hero-award-badge .award-icon { font-size: 2rem; margin-bottom: 10px; }
+  .hero-award-badge p {
+    font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); line-height: 1.6;
+  }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--gold); padding: 14px 0; overflow: hidden;
+    display: flex;
+  }
+  .ticker-track {
+    display: flex; gap: 60px; white-space: nowrap;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker-track span {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--black); font-weight: 600;
+  }
+  .ticker-track span.sep { color: rgba(0,0,0,0.3); }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 120px 60px; }
+  .section-label {
+    font-size: 0.68rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 700; line-height: 1.15;
+    color: var(--off-white);
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 100px;
+    align-items: center; background: var(--charcoal);
+  }
+  .about-body {
+    font-size: 1rem; line-height: 1.85; color: var(--mid-gray); margin-top: 28px;
+  }
+  .about-body strong { color: var(--off-white); font-weight: 500; }
+  .about-right { display: flex; flex-direction: column; gap: 32px; }
+  .about-award-card {
+    border-left: 3px solid var(--gold);
+    padding: 20px 24px;
+    background: rgba(201,168,76,0.05);
+  }
+  .about-award-card p {
+    font-size: 0.78rem; color: var(--light-gray); line-height: 1.7;
+  }
+  .about-award-card strong { color: var(--gold); font-weight: 500; }
+
+  /* ── SERVICES ── */
+  .services { background: var(--black); }
+  .services-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 72px;
+  }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+  .service-card {
+    background: var(--charcoal); padding: 48px 40px;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .service-card:hover { background: #232323; }
+  .service-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 900; color: rgba(201,168,76,0.15);
+    line-height: 1; margin-bottom: 28px;
+  }
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--off-white); margin-bottom: 16px;
+  }
+  .service-desc {
+    font-size: 0.85rem; line-height: 1.75; color: var(--mid-gray);
+  }
+  .service-arrow {
+    display: inline-block; margin-top: 28px;
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); text-decoration: none;
+  }
+  .service-arrow::after { content: ' →'; }
+
+  /* ── CLIENTS ── */
+  .clients { background: var(--off-white); padding: 100px 60px; }
+  .clients .section-label { color: var(--gold); }
+  .clients .section-title { color: var(--black); }
+  .clients-marquee { margin-top: 60px; overflow: hidden; }
+  .clients-row {
+    display: flex; gap: 0; margin-bottom: 2px;
+    animation: marquee 40s linear infinite;
+  }
+  .clients-row:nth-child(2) { animation-direction: reverse; animation-duration: 35s; }
+  .client-chip {
+    flex-shrink: 0;
+    border: 1px solid rgba(0,0,0,0.12); padding: 12px 28px;
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #555; white-space: nowrap; margin-right: 2px;
+    background: white;
+  }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── PRESS ── */
+  .press { background: var(--black); }
+  .press-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 64px;
+  }
+  .press-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2px; }
+  .press-card {
+    background: var(--charcoal); padding: 48px 40px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 340px;
+  }
+  .press-card.featured { background: var(--gold); }
+  .press-tag {
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: rgba(201,168,76,0.7); margin-bottom: 20px;
+  }
+  .press-card.featured .press-tag { color: rgba(0,0,0,0.5); }
+  .press-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700; line-height: 1.3;
+    color: var(--off-white); flex: 1;
+  }
+  .press-card.featured .press-title { color: var(--black); font-size: 1.7rem; }
+  .press-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 40px;
+    font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--mid-gray);
+  }
+  .press-card.featured .press-meta { color: rgba(0,0,0,0.5); }
+  .read-link {
+    color: var(--gold); font-size: 0.75rem;
+    letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none;
+  }
+  .press-card.featured .read-link { color: var(--black); }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--charcoal);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  }
+  .contact-left {
+    padding: 120px 80px; background: var(--black);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .contact-right {
+    padding: 120px 80px;
+    background: var(--gold);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .contact-right .section-label { color: rgba(0,0,0,0.5); }
+  .contact-right .section-title { color: var(--black); }
+  .contact-info { margin-top: 40px; display: flex; flex-direction: column; gap: 28px; }
+  .contact-item { display: flex; flex-direction: column; gap: 4px; }
+  .contact-item-label {
+    font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: rgba(0,0,0,0.45);
+  }
+  .contact-item-value {
+    font-size: 1rem; color: var(--black); font-weight: 500;
+  }
+  .contact-form { margin-top: 40px; display: flex; flex-direction: column; gap: 16px; }
+  .contact-form input, .contact-form textarea {
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(0,0,0,0.2);
+    padding: 14px 18px; font-size: 0.85rem; color: var(--black);
+    font-family: 'DM Sans', sans-serif; outline: none;
+    transition: border-color 0.2s;
+  }
+  .contact-form input::placeholder, .contact-form textarea::placeholder { color: rgba(0,0,0,0.4); }
+  .contact-form input:focus, .contact-form textarea:focus { border-color: var(--black); }
+  .contact-form textarea { resize: none; height: 100px; }
+  .contact-form .btn-send {
+    background: var(--black); color: var(--gold);
+    border: none; padding: 16px 36px; font-size: 0.78rem;
+    letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600;
+    cursor: pointer; align-self: flex-start;
+    font-family: 'DM Sans', sans-serif;
+    transition: opacity 0.2s;
+  }
+  .contact-form .btn-send:hover { opacity: 0.85; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    padding: 60px 60px 40px;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    display: grid; grid-template-columns: 1fr auto auto; gap: 60px;
+    align-items: start;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif; font-size: 1.3rem;
+    color: var(--off-white);
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-tagline {
+    font-size: 0.8rem; color: var(--mid-gray); margin-top: 10px; line-height: 1.6;
+    max-width: 280px;
+  }
+  .footer-col h5 {
+    font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+  }
+  .footer-col a {
+    display: block; font-size: 0.82rem; color: var(--mid-gray);
+    text-decoration: none; margin-bottom: 10px; transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--off-white); }
+  .footer-bottom {
+    padding: 24px 60px; border-top: 1px solid rgba(255,255,255,0.05);
+    display: flex; justify-content: space-between;
+    font-size: 0.72rem; color: rgba(255,255,255,0.2);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">media<span>.X</span>change</div>
+  <ul class="nav-links">
+    <li><a href="#">Services</a></li>
+    <li><a href="#">Press</a></li>
+    <li><a href="#">Clients</a></li>
+    <li><a href="#">Careers</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Get in Touch</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Public Relations Agency · Est. 2007</div>
+    <h1 class="hero-headline">
+      Stories that<br><em>move</em><br>the world.
+    </h1>
+    <p class="hero-sub">
+      A premier boutique PR firm shaping narratives for the world's leading entertainment, sports, and socioeconomic organizations. Based in Manila. Reaching everywhere.
+    </p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">Our Services</a>
+      <a href="#" class="btn-ghost">View Clients</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-image-bg"></div>
+    <div class="hero-grid-overlay"></div>
+    <div class="hero-award-badge">
+      <div class="award-icon">🏆</div>
+      <p>Best Boutique PR Agency<br><strong>Asia-Pacific</strong><br>PR Awards 2022 & 2024</p>
+    </div>
+    <div class="hero-stat-block">
+      <div class="hero-stat">
+        <span class="hero-stat-num">17+</span>
+        <span class="hero-stat-label">Years of Excellence</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">80+</span>
+        <span class="hero-stat-label">Global Clients</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">6</span>
+        <span class="hero-stat-label">Core Disciplines</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>Media Relations</span><span class="sep">·</span>
+    <span>Events Management</span><span class="sep">·</span>
+    <span>Social Media</span><span class="sep">·</span>
+    <span>Content Creation</span><span class="sep">·</span>
+    <span>Policy Communications</span><span class="sep">·</span>
+    <span>Media Placement</span><span class="sep">·</span>
+    <span>Brand Strategy</span><span class="sep">·</span>
+    <span>Media Relations</span><span class="sep">·</span>
+    <span>Events Management</span><span class="sep">·</span>
+    <span>Social Media</span><span class="sep">·</span>
+    <span>Content Creation</span><span class="sep">·</span>
+    <span>Policy Communications</span><span class="sep">·</span>
+    <span>Media Placement</span><span class="sep">·</span>
+    <span>Brand Strategy</span><span class="sep">·</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about">
+  <div>
+    <div class="section-label">About the Agency</div>
+    <h2 class="section-title">Redefining PR for the digital age.</h2>
+    <p class="about-body">
+      media.Xchange has been a trusted partner for <strong>global brands, government agencies, and international organizations</strong> since 2007. We foster a culture of innovation that continuously adapts to the changing role of PR — pushing new formats to elevate conversations to global multimedia platforms.
+      <br><br>
+      Our diverse roster spans entertainment, sports, health, technology, and public sector — bringing cross-industry insight and a proactive team committed to results that exceed expectations.
+    </p>
+  </div>
+  <div class="about-right">
+    <div class="about-award-card">
+      <p><strong>2024 PR Awards Asia</strong><br>Cited as one of the best boutique PR agencies in the Asia-Pacific — recognizing outstanding campaigns, individuals, and companies in the communications industry.</p>
+    </div>
+    <div class="about-award-card">
+      <p><strong>2022 PR Awards Asia</strong><br>Previously recognized at the 2022 PR Awards Asia, affirming our consistent delivery of exceptional communications work across markets.</p>
+    </div>
+    <div class="about-award-card">
+      <p><strong>Founded in Quezon City, Philippines</strong><br>Headquartered at the Philippine Social Science Center, our team operates across Asia-Pacific and beyond with multinational reach.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="services-header">
+    <div>
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Integrated communications<br>from strategy to execution.</h2>
+    </div>
+    <a href="#" style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);text-decoration:none;">All Services →</a>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-name">Media Relations</div>
+      <p class="service-desc">Targeted media campaigns, journalist relationships, and influencer outreach that secure coverage in leading traditional and digital outlets across the region.</p>
+      <a href="#" class="service-arrow">Learn more</a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-name">Media Placement</div>
+      <p class="service-desc">From print to broadcast, we maximize brand visibility through press release distribution, media list development, and comprehensive monitoring and analysis.</p>
+      <a href="#" class="service-arrow">Learn more</a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-name">Events Management</div>
+      <p class="service-desc">End-to-end planning and execution — from intimate brand activations to landmark conferences — crafted to create unforgettable experiences.</p>
+      <a href="#" class="service-arrow">Learn more</a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-name">Policy Communications</div>
+      <p class="service-desc">Deep expertise in the Philippines' policy environment, bridging clients and government entities with credibility, nuance, and impact.</p>
+      <a href="#" class="service-arrow">Learn more</a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-name">Social Media Management</div>
+      <p class="service-desc">Strategic social presence — from content calendars and community management to reputation monitoring and platform-specific campaigns.</p>
+      <a href="#" class="service-arrow">Learn more</a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-name">Content Creation</div>
+      <p class="service-desc">Compelling articles, infographics, video scripts, and marketing collateral crafted to captivate audiences and drive lasting engagement.</p>
+      <a href="#" class="service-arrow">Learn more</a>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="clients">
+  <div class="section-label">Our Clients</div>
+  <h2 class="section-title" style="color:var(--black)">Trusted by global leaders.</h2>
+  <div class="clients-marquee">
+    <div class="clients-row">
+      <div class="client-chip">NBA</div><div class="client-chip">UNICEF</div><div class="client-chip">Bloomberg</div><div class="client-chip">L'Oréal</div><div class="client-chip">Sony</div><div class="client-chip">Nestlé</div><div class="client-chip">Smart</div><div class="client-chip">Warner Music Group</div><div class="client-chip">HBO Asia</div><div class="client-chip">UN Philippines</div><div class="client-chip">GoDaddy</div><div class="client-chip">Cignal TV</div><div class="client-chip">World Food Programme</div>
+      <div class="client-chip">NBA</div><div class="client-chip">UNICEF</div><div class="client-chip">Bloomberg</div><div class="client-chip">L'Oréal</div><div class="client-chip">Sony</div><div class="client-chip">Nestlé</div><div class="client-chip">Smart</div><div class="client-chip">Warner Music Group</div><div class="client-chip">HBO Asia</div><div class="client-chip">UN Philippines</div><div class="client-chip">GoDaddy</div><div class="client-chip">Cignal TV</div><div class="client-chip">World Food Programme</div>
+    </div>
+    <div class="clients-row">
+      <div class="client-chip">British Embassy Manila</div><div class="client-chip">FIBA</div><div class="client-chip">Sanofi</div><div class="client-chip">Olympic Games</div><div class="client-chip">PBA</div><div class="client-chip">UAAP</div><div class="client-chip">UNDP</div><div class="client-chip">TV5</div><div class="client-chip">MediaQuest</div><div class="client-chip">Carousell</div><div class="client-chip">The Medical City</div><div class="client-chip">Travelbook</div><div class="client-chip">OBAGI Medical</div>
+      <div class="client-chip">British Embassy Manila</div><div class="client-chip">FIBA</div><div class="client-chip">Sanofi</div><div class="client-chip">Olympic Games</div><div class="client-chip">PBA</div><div class="client-chip">UAAP</div><div class="client-chip">UNDP</div><div class="client-chip">TV5</div><div class="client-chip">MediaQuest</div><div class="client-chip">Carousell</div><div class="client-chip">The Medical City</div><div class="client-chip">Travelbook</div><div class="client-chip">OBAGI Medical</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section class="press">
+  <div class="press-header">
+    <div>
+      <div class="section-label">Press Room</div>
+      <h2 class="section-title">Latest coverage<br>& news.</h2>
+    </div>
+    <a href="#" style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);text-decoration:none;">All Press →</a>
+  </div>
+  <div class="press-grid">
+    <div class="press-card featured">
+      <div>
+        <div class="press-tag">Featured · Entertainment</div>
+        <div class="press-title">'Manila's Finest' tops MMFF as most decorated entry of the season</div>
+      </div>
+      <div class="press-meta">
+        <span>December 2024</span>
+        <a href="#" class="read-link">Read →</a>
+      </div>
+    </div>
+    <div class="press-card">
+      <div>
+        <div class="press-tag">Arts & Culture</div>
+        <div class="press-title">National Artist Ryan Cayabyab headlines MaestroClass Concert Series</div>
+      </div>
+      <div class="press-meta">
+        <span>November 2024</span>
+        <a href="#" class="read-link">Read →</a>
+      </div>
+    </div>
+    <div class="press-card">
+      <div>
+        <div class="press-tag">Talent · Film</div>
+        <div class="press-title">Elijah Canlas wins Best Actor at the 43rd Gawad Urian Awards</div>
+      </div>
+      <div class="press-meta">
+        <span>October 2024</span>
+        <a href="#" class="read-link">Read →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact">
+  <div class="contact-left">
+    <div class="section-label">Get in Touch</div>
+    <h2 class="section-title">Let's build something<br>remarkable.</h2>
+    <div class="contact-form">
+      <input type="text" placeholder="Your Name" />
+      <input type="email" placeholder="Email Address" />
+      <input type="text" placeholder="Company / Organization" />
+      <textarea placeholder="Tell us about your project…"></textarea>
+      <button class="btn-send">Send Message</button>
+    </div>
+  </div>
+  <div class="contact-right">
+    <div class="section-label">Contact Details</div>
+    <h2 class="section-title" style="color:var(--black)">We'd love to hear from you.</h2>
+    <div class="contact-info">
+      <div class="contact-item">
+        <span class="contact-item-label">Email</span>
+        <span class="contact-item-value">hello@mediadotexchange.com</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-label">Phone</span>
+        <span class="contact-item-value">+63 99 854 37266</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-label">Address</span>
+        <span class="contact-item-value" style="font-size:0.9rem;line-height:1.6;">315 Philippine Social Science Center,<br>Commonwealth Ave, Diliman,<br>Quezon City, Philippines 1107</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-label">Follow Us</span>
+        <div style="display:flex;gap:16px;margin-top:8px;">
+          <a href="#" style="font-size:0.75rem;letter-spacing:0.1em;color:var(--black);text-transform:uppercase;text-decoration:none;font-weight:600;">Facebook</a>
+          <a href="#" style="font-size:0.75rem;letter-spacing:0.1em;color:var(--black);text-transform:uppercase;text-decoration:none;font-weight:600;">Instagram</a>
+          <a href="#" style="font-size:0.75rem;letter-spacing:0.1em;color:var(--black);text-transform:uppercase;text-decoration:none;font-weight:600;">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">media<span>.X</span>change</div>
+    <p class="footer-tagline">A dynamic public relations and events firm elevating brands to global multimedia platforms since 2007.</p>
+  </div>
+  <div class="footer-col">
+    <h5>Services</h5>
+    <a href="#">Media Relations</a>
+    <a href="#">Media Placement</a>
+    <a href="#">Events Management</a>
+    <a href="#">Policy Communications</a>
+    <a href="#">Social Media</a>
+    <a href="#">Content Creation</a>
+  </div>
+  <div class="footer-col">
+    <h5>Company</h5>
+    <a href="#">About</a>
+    <a href="#">Press</a>
+    <a href="#">Clients</a>
+    <a href="#">Careers</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2025 media.Xchange Public Relations. All rights reserved.</span>
+  <span>Quezon City, Philippines</span>
+</div>
+
+</body>
+</html>
